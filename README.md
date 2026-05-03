@@ -104,7 +104,7 @@ I'm a 3rd-semester Data Science student at PUCIT, passionate about building **`a
 
 - 📧 Email: [itxlevicodez@gmail.com](mailto:itxlevicodez@gmail.com)  
 - 💼 LinkedIn: [linkedin.com/in/ZohaibCodez](https://linkedin.com/in/ZohaibCodez)  
-- 🌐 Portfolio: [zohaibcodez.github.io/DS-Portfolio](https://zohaibcodez.github.io/DS-Portfolio/)
+- 🌐 Portfolio: [zohaibcodez.vercel.app](https://zohaibcodez.vercel.app/)
 
 ---
 
