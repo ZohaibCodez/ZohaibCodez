@@ -9,7 +9,7 @@
 
 🎯 **About Me**
 
-I'm a 3rd-semester Data Science student at PUCIT, passionate about building **`autonomous AI systems, intelligent workflows, and scalable backend solutions`**. I focus on combining **`Python, automation, data analysis, and agentic AI`** to solve real-world problems. I enjoy experimenting with **`AI agents, workflow automation, and data-driven apps`** while constantly leveling up my skills.
+I'm a 5th-semester Data Science student at PUCIT, passionate about building **`autonomous AI systems, intelligent workflows, and scalable backend solutions`**. I focus on combining **`Python, automation, data analysis, and agentic AI`** to solve real-world problems. I enjoy experimenting with **`AI agents, workflow automation, and data-driven apps`** while constantly leveling up my skills.
 
 ---
 
