@@ -1,0 +1,54 @@
+# Daily: redraws the "Receipts" stats card and the contribution snake, and publishes both to the
+# `output` branch, which the README reads from. Run it by hand from the Actions tab after the
+# first push so the images exist.
+name: Profile
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/stats.mjs
+      - scripts/stats-fonts.json
+      - .github/workflows/profile.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Stats card
+        run: node scripts/stats.mjs dist/stats.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-dark.svg?color_snake=#FF343F&color_dots=#161616,#3B0D11,#6E1219,#B51B26,#FF343F
+            dist/snake-light.svg?color_snake=#090909&color_dots=#EBE9E6,#FFC9CC,#FF8A91,#FF4F59,#C4141E
+
+      - name: Publish to the output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: "chore: redraw stats and snake"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
