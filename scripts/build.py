@@ -241,6 +241,122 @@ def toolkit():
     s.save("toolkit.svg")
 
 
+# ── Social buttons: one round icon each ───────────────────────────────────────────────────────
+
+# Drawn here on a 24-unit grid: Simple Icons has no LinkedIn mark, and email shouldn't be Gmail's.
+LINKEDIN = (
+    "M3 0h18a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z"
+    "M5.2 9.4v9.8h3.2V9.4zM6.8 4.6a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7z"
+    "M10.4 9.4v9.8h3.2v-5.1c0-1.4.6-2.4 1.9-2.4 1.2 0 1.7.9 1.7 2.4v5.1h3.2v-5.8"
+    "c0-3-1.5-4.3-3.6-4.3-1.6 0-2.6.8-3.2 1.6V9.4z"
+)
+ENVELOPE = (
+    "M2.5 4h19A2.5 2.5 0 0 1 24 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 0 17.5v-11"
+    "A2.5 2.5 0 0 1 2.5 4zm.3 2.2L12 12.6l9.2-6.4zM2.2 8.1v9.4c0 .2.1.3.3.3h19c.2 0 .3-.1.3-.3V8.1"
+    "L12 14.9z"
+)
+
+
+def crown() -> tuple[str, tuple]:
+    """The red crown from the signature, and its box in the signature's own units."""
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.svgLib.path import parse_path
+
+    raw = (SRC / "signature.svg").read_text(encoding="utf-8")
+    path = next(p for p in re.findall(r"<path[^>]*/>", raw) if "#ff343f" in p.lower())
+    d = re.search(r'd="([^"]+)"', path).group(1)
+    pen = BoundsPen(None)
+    parse_path(d, pen)
+    return d, pen.bounds
+
+
+def glyph_k() -> str:
+    """Kaggle's mark is a bold lowercase k; Simple Icons only has its wordmark, so draw one from Geist."""
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.pens.transformPen import TransformPen
+
+    f = TTFont(SRC / "fonts" / "geist.woff2")
+    f = instancer.instantiateVariableFont(f, {"wght": 800})
+    gs = f.getGlyphSet()
+    name = f.getBestCmap()[ord("k")]
+    b = BoundsPen(gs)
+    gs[name].draw(b)
+    x0, y0, x1, y1 = b.bounds
+    k = 22 / (y1 - y0)
+    w = (x1 - x0) * k
+    pen = SVGPathPen(gs)
+    # Flip y (fonts grow upward), fit 22 units tall, centre on the 24-unit grid.
+    gs[name].draw(TransformPen(pen, (k, 0, 0, -k, (24 - w) / 2 - x0 * k, 1 + y1 * k)))
+    return pen.getCommands()
+
+
+SOCIAL = [
+    ("portfolio", "Portfolio"),
+    ("linkedin", "LinkedIn"),
+    ("instagram", "Instagram"),
+    ("kaggle", "Kaggle"),
+    ("huggingface", "Hugging Face"),
+    ("email", "Email"),
+]
+
+
+def social(slug: str, label: str, i: int):
+    D = 76  # room around the 60px button for the pulse ring
+    s = Svg(D, D, label)
+    r = 29
+    c = D / 2
+    delay = 0.25 + i * 0.12
+    s.defs.append(
+        '<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">'
+        '<stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+        '<stop offset=".5" stop-color="#fff" stop-opacity=".22"/>'
+        '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+        f'<clipPath id="round"><circle cx="{c}" cy="{c}" r="{r}"/></clipPath>'
+    )
+    s.css.append(
+        f".b{{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.34,1.56,.64,1) {delay:.2f}s both}}"
+        "@keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}"
+        f".sheen{{animation:sweep 1.1s ease-in-out {delay + 0.6:.2f}s both}}"
+        "@keyframes sweep{from{transform:translateX(-80px)}to{transform:translateX(80px)}}"
+        ".ring{transform-box:fill-box;transform-origin:center;animation:ring 2.8s ease-out 1.6s infinite both}"
+        "@keyframes ring{0%{opacity:.7;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.26)}}"
+        "@media (prefers-reduced-motion:reduce){*{animation:none!important}.ring{opacity:0}}"
+    )
+    if slug == "portfolio":
+        d, (x0, y0, x1, y1) = crown()
+        w, h = x1 - x0, y1 - y0
+        k = 26 / max(w, h)
+        face = (
+            f'<circle cx="{c}" cy="{c}" r="{r}" fill="{RED}"/>'
+            f'<g transform="translate({c - w * k / 2:.2f} {c - h * k / 2 + 1:.2f}) scale({k:.5f}) '
+            f'translate({-x0:.1f} {-y0:.1f})"><path d="{d}" fill="{INK}" fill-rule="evenodd"/></g>'
+        )
+        s.add(f'<circle class="ring" cx="{c}" cy="{c}" r="{r}" fill="none" stroke="{RED}" stroke-width="2"/>')
+    else:
+        if slug == "linkedin":
+            d = LINKEDIN
+        elif slug == "email":
+            d = ENVELOPE
+        elif slug == "kaggle":
+            d = glyph_k()
+        else:
+            raw = (SRC / "icons" / f"{slug}.svg").read_text(encoding="utf-8")
+            d = re.search(r'<path d="([^"]+)"', raw).group(1)
+        size = 22
+        face = (
+            f'<circle cx="{c}" cy="{c}" r="{r}" fill="{INK}" stroke="{PAPER}" stroke-opacity=".16" stroke-width="1.2"/>'
+            f'<g transform="translate({c - size / 2} {c - size / 2}) scale({size / 24})">'
+            f'<path d="{d}" fill="{PAPER}" fill-rule="evenodd"/></g>'
+        )
+    s.add(
+        f'<g class="b">{face}<g clip-path="url(#round)"><g transform="skewX(-18)">'
+        f'<rect class="sheen" x="{c - 20}" y="{c - r}" width="40" height="{2 * r}" fill="url(#sheen)"/>'
+        "</g></g></g>"
+    )
+    s.save(f"social-{slug}.svg")
+
+
 def stats_fonts():
     chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz·,.%+-#:/()'&"
     data = {k: subset_b64(k, chars) for k in ("display", "mono", "monob")}
@@ -255,4 +371,6 @@ if __name__ == "__main__":
     for p in PROJECTS:
         card(*p)
     toolkit()
+    for i, (slug, label) in enumerate(SOCIAL):
+        social(slug, label, i)
     stats_fonts()

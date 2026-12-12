@@ -7,12 +7,12 @@
 <p align="center">I build agents, automation and the apps around them.</p>
 
 <p align="center">
-  <a href="https://mzohaib-khan.vercel.app"><b>Portfolio</b></a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/zohaibcodezz">LinkedIn</a> &nbsp;·&nbsp;
-  <a href="https://www.instagram.com/zohaibcodez">Instagram</a> &nbsp;·&nbsp;
-  <a href="https://www.kaggle.com/zohaibcodez">Kaggle</a> &nbsp;·&nbsp;
-  <a href="https://huggingface.co/zohaibcodez">Hugging Face</a> &nbsp;·&nbsp;
-  <a href="mailto:itxlevicodez@gmail.com">Email</a>
+  <a href="https://mzohaib-khan.vercel.app"><img src="assets/social-portfolio.svg" height="60" alt="Portfolio" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/zohaibcodezz"><img src="assets/social-linkedin.svg" height="60" alt="LinkedIn" /></a>&nbsp;
+  <a href="https://www.instagram.com/zohaibcodez"><img src="assets/social-instagram.svg" height="60" alt="Instagram" /></a>&nbsp;
+  <a href="https://www.kaggle.com/zohaibcodez"><img src="assets/social-kaggle.svg" height="60" alt="Kaggle" /></a>&nbsp;
+  <a href="https://huggingface.co/zohaibcodez"><img src="assets/social-huggingface.svg" height="60" alt="Hugging Face" /></a>&nbsp;
+  <a href="mailto:itxlevicodez@gmail.com"><img src="assets/social-email.svg" height="60" alt="Email" /></a>
 </p>
 
 <br />
