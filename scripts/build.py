@@ -357,6 +357,73 @@ def social(slug: str, label: str, i: int):
     s.save(f"social-{slug}.svg")
 
 
+# ── Section labels, the "all projects" pill and the closing quote ─────────────────────────────
+
+
+def label(text: str):
+    """Red, letter-spaced, a hairline either side. No background: red reads on dark and light."""
+    H = 56
+    s = Svg(W, H, text.title())
+    tw = width("monob", text, 12, 4.2)
+    x0, x1 = (W - tw) / 2 - 22, (W + tw) / 2 + 18
+    s.add(
+        f'<rect class="l" x="{x0 - 120:.1f}" y="{H / 2 - 0.75}" width="120" height="1.5" fill="{RED}" fill-opacity=".55" style="transform-origin:{x0:.1f}px 0"/>',
+        f'<rect class="r" x="{x1:.1f}" y="{H / 2 - 0.75}" width="120" height="1.5" fill="{RED}" fill-opacity=".55" style="transform-origin:{x1:.1f}px 0"/>',
+        f'<g class="t">{s.text(W / 2 + 2.1, H / 2 + 4.5, text, "monob", 12, fill=RED, anchor="middle", spacing=4.2)}</g>',
+    )
+    s.css.append(
+        f".l,.r{{animation:grow 1.1s {EASE} .2s both}}@keyframes grow{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}"
+        f".t{{animation:fade 1s {EASE} both}}@keyframes fade{{from{{opacity:0}}to{{opacity:1}}}}" + CALM
+    )
+    s.save(f"label-{text.lower().replace(' ', '-')}.svg")
+
+
+def pill(name: str, text: str):
+    h = 48
+    w = round(width("monob", text, 11, 2.6) + 84)
+    s = Svg(w, h, text.capitalize())
+    s.add(
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{h / 2 - 1}" fill="{INK}" stroke="{PAPER}" stroke-opacity=".16" stroke-width="1.2"/>',
+        s.text(30, h / 2 + 4, text, "monob", 11, fill=RED, spacing=2.6),
+        arrow(w - 42, h / 2 + 5, 9),
+    )
+    s.save(f"pill-{name}.svg")
+
+
+QUOTE = ("Learning is never cumulative, it is a movement of knowing which has no beginning and no end.", "BRUCE LEE")
+
+
+def wrap(key: str, text: str, size: float, max_w: float) -> list[str]:
+    lines, cur = [], ""
+    for word in text.split():
+        trial = f"{cur} {word}".strip()
+        if cur and width(key, trial, size) > max_w:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = trial
+    return lines + [cur] if cur else lines
+
+
+def quote():
+    text, by = QUOTE
+    lines = wrap("sans", text, 19, 620)
+    top = 112
+    H = top + 28 * (len(lines) - 1) + 66
+    s = Svg(W, H, f"{text} {by.title()}")
+    ground(s, glow=(0.5, 1.4), strength=0.22)
+    s.add(s.text(W / 2, 86, "“", "display", 64, fill=RED, anchor="middle", cls="q"))
+    for i, ln in enumerate(lines):
+        s.add(f'<g class="ln" style="animation-delay:{0.2 + i * 0.12:.2f}s">'
+              + s.text(W / 2, top + i * 28, ln, "sans", 19, anchor="middle", opacity=0.9) + "</g>")
+    s.add(s.text(W / 2, H - 30, by, "monob", 10.5, fill=RED, anchor="middle", spacing=3.2, cls="by"))
+    s.css.append(
+        f".ln,.q,.by{{animation:rise .9s {EASE} both}}.by{{animation-delay:.6s}}"
+        "@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}" + CALM
+    )
+    s.save("quote.svg")
+
+
 def stats_fonts():
     chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz·,.%+-#:/()'&"
     data = {k: subset_b64(k, chars) for k in ("display", "mono", "monob")}
@@ -371,6 +438,10 @@ if __name__ == "__main__":
     for p in PROJECTS:
         card(*p)
     toolkit()
-    for i, (slug, label) in enumerate(SOCIAL):
-        social(slug, label, i)
+    for i, (slug, name) in enumerate(SOCIAL):
+        social(slug, name, i)
+    for text in ("SELECTED WORK", "TOOLKIT", "IN NUMBERS"):
+        label(text)
+    pill("all-projects", "ALL PROJECTS, ON THE PORTFOLIO")
+    quote()
     stats_fonts()

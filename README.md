@@ -3,8 +3,7 @@
 </a>
 
 <br />
-
-<p align="center">I build agents, automation and the apps around them.</p>
+<br />
 
 <p align="center">
   <a href="https://mzohaib-khan.vercel.app"><img src="assets/social-portfolio.svg" height="60" alt="Portfolio" /></a>&nbsp;
@@ -17,7 +16,7 @@
 
 <br />
 
-<p align="center"><sub>SELECTED WORK</sub></p>
+<img src="assets/label-selected-work.svg" width="100%" alt="Selected work" />
 
 <p align="center">
   <a href="https://github.com/ZohaibCodez/physical-ai-humanoid-robotics-textbook"><img src="assets/project-physical-ai-textbook.svg" width="48%" alt="Physical AI Textbook, Panaversity hackathon: an AI robotics textbook with a RAG tutor." /></a>
@@ -31,16 +30,18 @@
   <a href="https://github.com/ZohaibCodez/fairgig-platform"><img src="assets/project-fairgig.svg" width="48%" alt="FairGig, SOFTEC 2026: fair pay for gig workers." /></a>
 </p>
 
-<p align="center"><sub><a href="https://mzohaib-khan.vercel.app/#built">Everything else, including client work, is on the portfolio</a></sub></p>
+<p align="center"><a href="https://mzohaib-khan.vercel.app/#built"><img src="assets/pill-all-projects.svg" height="48" alt="All projects, including client work, on the portfolio" /></a></p>
 
 <br />
 
-<p align="center"><sub>TOOLKIT</sub></p>
+<img src="assets/label-toolkit.svg" width="100%" alt="Toolkit" />
 
 <img src="assets/toolkit.svg" width="100%" alt="Toolkit: Python, TypeScript, React, Next.js, FastAPI, Node.js, PostgreSQL, Docker, LangChain, n8n, Google Gemini, Git." />
 
 <br />
 <br />
+
+<img src="assets/label-in-numbers.svg" width="100%" alt="In numbers" />
 
 <img src="https://raw.githubusercontent.com/ZohaibCodez/ZohaibCodez/output/stats.svg" width="100%" alt="Live GitHub numbers: contributions in the last year, longest streak, and stars." />
 
@@ -52,4 +53,4 @@
 
 <br />
 
-<p align="center"><i>“Learning is never cumulative, it is a movement of knowing which has no beginning and no end.”</i><br /><sub>Bruce Lee</sub></p>
+<img src="assets/quote.svg" width="100%" alt="“Learning is never cumulative, it is a movement of knowing which has no beginning and no end.” Bruce Lee" />
